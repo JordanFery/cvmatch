@@ -133,7 +133,7 @@ const fr = {
     links: {
       features: "Fonctionnalités",
       pricing: "Tarifs",
-      atsChecker: "Vérificateur ATS gratuit",
+      atsChecker: "Simulateur ATS gratuit",
       blog: "Blog",
       about: "À propos",
       contact: "Contact",

@@ -79,7 +79,7 @@ export function CvmatchNouveauxArrivantsCanada() {
         <p className="text-foreground">
           Essayez notre{" "}
           <Link href="/fr/tools/ats-score" className="font-medium underline underline-offset-4">
-            vérificateur ATS gratuit
+            simulateur ATS gratuit
           </Link>{" "}
           sans créer de compte, ou{" "}
           <Link href="/fr/register" className="font-medium underline underline-offset-4">

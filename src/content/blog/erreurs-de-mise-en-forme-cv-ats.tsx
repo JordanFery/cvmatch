@@ -76,7 +76,7 @@ export function ErreursDeMiseEnFormeCvAts() {
         <p>
           Pour aller plus loin, notre{" "}
           <Link href="/fr/tools/ats-score" className="font-medium underline underline-offset-4">
-            vérificateur ATS gratuit
+            simulateur ATS gratuit
           </Link>{" "}
           extrait le texte de votre CV exactement comme le ferait un vrai système de tri — sans compte, en quelques
           secondes — pour voir directement ce qui est réellement lu, et ce qui ne l&apos;est pas. Pour une vue plus

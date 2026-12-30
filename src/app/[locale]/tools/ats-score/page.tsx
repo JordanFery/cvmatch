@@ -7,15 +7,16 @@ import { dictionaries } from "@/lib/i18n/dictionaries";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { getAuthUser } from "@/lib/data/profile";
 import { localeAlternates } from "@/lib/i18n/alternates";
+import { ToolExplainer } from "@/components/tools/ats-score-explainer";
 
 type Params = { params: Promise<{ locale: string }> };
 
 const COPY: Record<Locale, { title: string; description: string; heading: string; intro: string; freeNote: string }> = {
   fr: {
-    title: "Vérificateur de compatibilité ATS gratuit",
+    title: "Simulateur ATS gratuit : testez votre CV",
     description:
-      "Vérifiez gratuitement si votre CV passe les filtres ATS pour une offre d'emploi précise : score de compatibilité, mots-clés manquants et recommandations concrètes.",
-    heading: "Vérifiez la compatibilité ATS de votre CV — gratuit",
+      "Test de CV ATS gratuit et sans inscription : collez votre CV et une offre d'emploi pour obtenir un score de compatibilité, les mots-clés manquants et des recommandations concrètes.",
+    heading: "Simulateur ATS gratuit : testez votre CV face à une offre d'emploi",
     intro:
       "Collez votre CV et le texte d'une offre d'emploi. En quelques secondes, obtenez un score de compatibilité, les mots-clés manquants et des recommandations concrètes — sans créer de compte.",
     freeNote: "3 analyses gratuites par jour, sans inscription.",
@@ -62,6 +63,8 @@ export default async function AtsScoreToolPage({ params }: Params) {
           <div className="mt-10">
             <AtsScoreForm locale={locale} />
           </div>
+
+          <ToolExplainer locale={locale} />
         </div>
       </main>
       <LandingFooter dict={dict} locale={locale} />
