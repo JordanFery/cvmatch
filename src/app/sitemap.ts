@@ -40,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/fr/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     ...BLOG_POSTS.map((post) => ({
       url: `${SITE_URL}/fr/blog/${post.slug}`,
-      lastModified: new Date(post.publishedAt),
+      lastModified: new Date(post.updatedAt ?? post.publishedAt),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),

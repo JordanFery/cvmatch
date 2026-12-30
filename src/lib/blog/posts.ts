@@ -4,6 +4,9 @@ export type BlogPostMeta = {
   description: string;
   /** ISO date (YYYY-MM-DD) — used for both display and sitemap lastModified. */
   publishedAt: string;
+  /** ISO date (YYYY-MM-DD) of the last substantial rewrite, if any — drives
+   * dateModified, the sitemap lastModified, and the "Mis à jour" label. */
+  updatedAt?: string;
   readingTimeMinutes: number;
 };
 
@@ -93,11 +96,12 @@ export const BLOG_POSTS: BlogPostMeta[] = [
   },
   {
     slug: "cv-nouvel-arrivant-canada",
-    title: "CV de nouvel arrivant au Canada : quelles sections garder, lesquelles retirer",
+    title: "Format de CV canadien : guide complet et exemple",
     description:
-      "Photo, âge, situation familiale, signature : ce qui doit disparaître d'un CV formaté pour un autre pays, ce qu'il faut ajouter à la place, et comment présenter une expérience obtenue à l'étranger.",
+      "Photo, âge, nombre de pages, équivalence de diplôme, bénévolat : comment transformer un CV français ou européen en CV canadien ou québécois, section par section, avec un exemple concret.",
     publishedAt: "2026-09-21",
-    readingTimeMinutes: 6,
+    updatedAt: "2026-12-30",
+    readingTimeMinutes: 9,
   },
   {
     slug: "erreurs-de-mise-en-forme-cv-ats",

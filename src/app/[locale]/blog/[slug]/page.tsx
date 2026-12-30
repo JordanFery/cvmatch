@@ -68,6 +68,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       title: post.title,
       description: post.description,
       publishedTime: post.publishedAt,
+      ...(post.updatedAt && { modifiedTime: post.updatedAt }),
     },
   };
 }
@@ -83,6 +84,7 @@ function structuredData(post: NonNullable<ReturnType<typeof getBlogPost>>) {
     headline: post.title,
     description: post.description,
     datePublished: post.publishedAt,
+    dateModified: post.updatedAt ?? post.publishedAt,
     author: { "@type": "Organization", name: "CVMatch" },
     url: `${SITE_URL}/fr/blog/${post.slug}`,
   };
@@ -117,7 +119,10 @@ export default async function BlogPostPage({ params }: Params) {
 
           <h1 className="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">{post.title}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            {formatDate(post.publishedAt)} · {post.readingTimeMinutes} min de lecture
+            {post.updatedAt
+              ? `Mis à jour le ${formatDate(post.updatedAt)}`
+              : formatDate(post.publishedAt)}{" "}
+            · {post.readingTimeMinutes} min de lecture
           </p>
 
           <div className="mt-10">
